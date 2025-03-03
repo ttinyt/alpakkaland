@@ -148,6 +148,7 @@ fun HomeScreen(
                         District.District1 -> "Distrikt 1"
                         District.District2 -> "Distrikt 2"
                         District.District3 -> "Distrikt 3"
+                        District.Total -> "Totalt"
                     },
                     onValueChange = {},
                     readOnly = true,
@@ -168,7 +169,7 @@ fun HomeScreen(
                     expanded = expanded,
                     onDismissRequest = { expanded = false }
                 ) {
-                    listOf("Distrikt 1", "Distrikt 2", "Distrikt 3").forEachIndexed { index, districtName ->
+                    listOf("Distrikt 1", "Distrikt 2", "Distrikt 3", "Totalt").forEachIndexed { index, districtName ->
                         DropdownMenuItem(
                             text = { Text(districtName) },
                             onClick = {

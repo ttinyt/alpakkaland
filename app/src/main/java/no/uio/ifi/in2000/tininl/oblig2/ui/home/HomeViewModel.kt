@@ -30,15 +30,20 @@ class HomeViewModel : ViewModel() {
         }
     }
 
-    fun loadVotes(selectedDistrict: District) {
+    private fun loadVotes(selectedDistrict: District) {
         viewModelScope.launch(Dispatchers.IO) {
-            val votes = alpacaPartiesRepository.getVotesWithPartyNames(selectedDistrict)
+            val votes = if (selectedDistrict == District.Total) {
+                alpacaPartiesRepository.getTotalVotes()
+            } else{
+                alpacaPartiesRepository.getVotesWithPartyNames(selectedDistrict)
+            }
             _uiState.value = _uiState.value.copy(
                 votes = votes,
                 selectedDistrict = selectedDistrict
             )
         }
     }
+
 
     fun selectDistrict(district: District) {
         _uiState.value = _uiState.value.copy(selectedDistrict = district)
@@ -51,6 +56,6 @@ class HomeViewModel : ViewModel() {
 data class HomeUiState(
     val parties: List<PartyInfo> = emptyList(),
     val votes: List<Pair<PartyInfo, Int>> = emptyList(),
-    val selectedDistrict: District = District.District1
+    val selectedDistrict: District = District.District1,
 )
 

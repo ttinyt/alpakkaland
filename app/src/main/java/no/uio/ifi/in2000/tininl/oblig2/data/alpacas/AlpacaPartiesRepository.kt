@@ -24,4 +24,13 @@ class AlpacaPartiesRepository {
         }
     }
 
+    suspend fun getTotalVotes(): List<Pair<PartyInfo, Int>> {
+        val allVotes = votesRepository.getAllDistrictVotes()
+        return allVotes
+            .groupBy { it.alpacaPartyId }
+            .mapNotNull { (partyId, votes) ->
+                val party = getPartyById(partyId)
+                party?.let { it to votes.sumOf { vote -> vote.numberOfVotesForParty } }
+            }
+    }
 }

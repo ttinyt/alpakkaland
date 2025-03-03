@@ -32,7 +32,7 @@ fun VoteList(votes: List<Pair<String, Int>>) {
                 modifier = Modifier.weight(1f)
             )
         }
-        votes.forEach { (partyName, vote) ->
+        votes.sortedBy { it.first }.forEach { (partyName, vote) ->
             Row(
                 modifier = Modifier.padding(vertical = 8.dp)) {
                 Text(
