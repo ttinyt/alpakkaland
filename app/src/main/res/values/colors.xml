@@ -7,4 +7,11 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="light_pink">#FFFFDCE2</color>
+    <color name="blush_pink">#FFFFF6F7</color>
+    <color name="mauve_pink">#FFC6A5AB</color>
+    <color name="pink_40">#FF7D5260</color>
+    <color name="brown_pink">#FF5D4146</color>
+    <color name="chocolate_brown">#FF2E161B</color>
+    <color name="background">#FF1C0000</color>
 </resources>
