@@ -1,5 +1,6 @@
 package no.uio.ifi.in2000.tininl.oblig2.ui.party
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +16,7 @@ class PartyViewModel(private val repository: AlpacaPartiesRepository = AlpacaPar
 
     fun loadParty(partyId: String) {
         viewModelScope.launch {
+            Log.d("PartyViewModel", "Loading party data for $partyId")
             _party.value = repository.getPartyById(partyId)
         }
     }
